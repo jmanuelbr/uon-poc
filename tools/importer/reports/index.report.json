@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://www.nottingham.ac.uk/",
+  "path": "index",
+  "timestamp": "2026-12-17T08:31:37.810Z",
+  "title": "University of Nottingham",
+  "template": "home",
+  "blocks": [
+    "hero",
+    "search",
+    "cards",
+    "cards",
+    "cards",
+    "cards",
+    "cards",
+    "cards",
+    "columns"
+  ],
+  "damImages": "[{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Hero/Normal-Never-Changed-the-World/Desktop/geography-maps25-prp-uon-4379.x0b40444c.jpg?w=1820&h=1211&crop=1820,500,0,181\",\"path\":\"/content/dam/uon-poc/geography-maps25-prp-uon-4379.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Tiles/Microscope.xc38aa90b.jpg?w=800&h=532&crop=800,400,0,76\",\"path\":\"/content/dam/uon-poc/microscope.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Tiles/Centre-for-Sustainable-Chemistry.x574c4722.jpg?w=550&h=367&crop=550,250,0,63\",\"path\":\"/content/dam/uon-poc/centre-for-sustainable-chemistry.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Tiles/Vision-standard-banner.x933a2d4f.png\",\"path\":\"/content/dam/uon-poc/vision-standard-banner.png\"},{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Tiles/ref-results-banner.x25fdc42f.jpg?w=550&h=275&crop=550,250,0,13\",\"path\":\"/content/dam/uon-poc/ref-results-banner.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/PressReleaseLongForm-Images/Arts/Secret-and-Sacred-Libraries/Poster.x4ed1c9e5.jpg?crop=550,550,159,167\",\"path\":\"/content/dam/uon-poc/poster.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/PressReleaseLongForm-Images/Science/CellMolecule.x2a7e504e.jpg\",\"path\":\"/content/dam/uon-poc/cellmolecule.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/PressReleaseLongForm-Images/Arts/Emoticon.x4b9249fd.jpg?crop=550,550,679,557\",\"path\":\"/content/dam/uon-poc/emoticon.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/PressReleaseLongForm-Images/Science/ISERCRootsOct23JI.xfabaaf44.jpg\",\"path\":\"/content/dam/uon-poc/isercrootsoct23ji.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/Home/FeatureEvents/2021/Images/70537-EVE-FeatureThumb-IFPAE-ShapingSustainableFuturesLaunch-NJT-FEB23.jpg\",\"path\":\"/content/dam/uon-poc/70537-eve-featurethumb-ifpae-shapingsustainablefutureslaunch-njt-feb23.jpg\"},{\"src\":\"https://www.nottingham.ac.uk/Home/FeatureEvents/2021/Images/74424-FeatureEventThumb-720x315-SPL-Xmas-NOV26.png\",\"path\":\"/content/dam/uon-poc/74424-featureeventthumb-720x315-spl-xmas-nov26.png\"},{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Partners/russelgroup.x2b5e6786.png\",\"path\":\"/content/dam/uon-poc/russelgroup.png\"},{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Partners/universitias21-logo.xf07b4bef.png\",\"path\":\"/content/dam/uon-poc/universitias21-logo.png\"},{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Partners/athena-awan-race-charter-gold-award.x3cc8a91d.png\",\"path\":\"/content/dam/uon-poc/athena-awan-race-charter-gold-award.png\"},{\"src\":\"https://www.nottingham.ac.uk/Homepage-2021/Images/Partners/race-charter.xf76e96e7.jpg\",\"path\":\"/content/dam/uon-poc/race-charter.jpg\"}]",
+  "importScript": "75a4a8520b1f"
+}

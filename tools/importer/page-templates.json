@@ -1,0 +1,156 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.nottingham.ac.uk/"
+      ],
+      "representativeUrl": "https://www.nottingham.ac.uk/",
+      "description": "University of Nottingham homepage: hero banner, course finder, campaign tiles, rankings, research, news, events and partnerships. Strict reuse of existing hero, search, cards and columns blocks; instances are told apart by section styles.",
+      "urlPattern": "/",
+      "blocks": [
+        {
+          "name": "hero",
+          "instances": [
+            ".homepage-hero-banner .banner-background"
+          ]
+        },
+        {
+          "name": "search",
+          "instances": [
+            ".homepage-hero-banner .search-section .search-content > .row"
+          ]
+        },
+        {
+          "name": "cards",
+          "instances": [
+            ".homepage-campaign-tiles .row",
+            ".homepage-rankings .row",
+            ".homepage-image-cta-row .row",
+            ".news-section .news-carousel",
+            ".events-section .row.g-4",
+            ".homepage-partnerships .partnerships-container"
+          ]
+        },
+        {
+          "name": "columns",
+          "instances": [
+            ".homepage-image-cta-block .row"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "rc2",
+          "name": "Hero banner",
+          "selector": [
+            ".homepage-hero-banner .banner-background"
+          ],
+          "style": null,
+          "blocks": [
+            "hero"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Course finder",
+          "selector": [
+            ".homepage-hero-banner .search-section"
+          ],
+          "style": "course-finder",
+          "blocks": [
+            "search"
+          ],
+          "defaultContent": [
+            ".search-section-title"
+          ]
+        },
+        {
+          "id": "rc4",
+          "name": "Campaign tiles",
+          "selector": [
+            ".homepage-campaign-tiles"
+          ],
+          "style": "campaign",
+          "blocks": [
+            "cards"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc5",
+          "name": "Rankings",
+          "selector": [
+            ".homepage-rankings"
+          ],
+          "style": "stats",
+          "blocks": [
+            "cards"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc6",
+          "name": "Research",
+          "selector": [
+            ".homepage-bg-container"
+          ],
+          "style": "cream, research",
+          "blocks": [
+            "columns",
+            "cards"
+          ],
+          "defaultContent": [
+            ".homepage-bg-container > .container > h2"
+          ]
+        },
+        {
+          "id": "rc7",
+          "name": "University news",
+          "selector": [
+            ".news-events .news-section"
+          ],
+          "style": "news",
+          "blocks": [
+            "cards"
+          ],
+          "defaultContent": [
+            ".news-section .row.mb-5 .news-events-title",
+            ".news-section .row.mb-5 .news-events-all-link"
+          ]
+        },
+        {
+          "id": "rc8",
+          "name": "Featured events",
+          "selector": [
+            ".news-events .events-section"
+          ],
+          "style": "cream, events",
+          "blocks": [
+            "cards"
+          ],
+          "defaultContent": [
+            ".events-section .row.mb-5 .news-events-title",
+            ".events-section .row.mb-5 .news-events-all-link"
+          ]
+        },
+        {
+          "id": "rc9",
+          "name": "Partnerships",
+          "selector": [
+            ".homepage-partnerships"
+          ],
+          "style": "logos",
+          "blocks": [
+            "cards"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ]
+}

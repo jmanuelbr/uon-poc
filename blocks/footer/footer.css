@@ -1,20 +1,321 @@
-footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+/* Footer: contact + social, link columns (accordion on small screens) and legal row. Mobile-first. */
+
+footer .footer {
+  --footer-bg: var(--uon-navy, #10263b);
+  --footer-fg: var(--uon-white, #fff);
+
+  background-color: var(--footer-bg);
+  color: var(--footer-fg);
+  font-family: var(--body-font-family);
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer-main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 60px 20px;
 }
 
-footer .footer p {
+/* small screens: columns, contact, social, legal */
+footer .footer-aside,
+footer .footer-primary {
+  display: contents;
+}
+
+footer .footer-columns {
+  order: 1;
+  margin-bottom: 42px;
+}
+
+/* when the content has a separate small-screen link set, the desktop set waits for desktop */
+footer .footer-columns-desktop {
+  display: none;
+}
+
+footer .footer-title {
+  margin: 0 0 20px;
+  color: var(--footer-fg);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 30px;
+  letter-spacing: normal;
+}
+
+/* contact */
+
+/* paragraphs are spaced with gap (no positional selectors, so the editor canvas matches) */
+footer .footer-contact {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 17.5px;
+  margin-bottom: 2px;
+}
+
+footer .footer-contact .footer-title {
+  margin-bottom: 2.5px;
+}
+
+footer .footer-contact p {
   margin: 0;
+  padding-top: 7px;
+  color: var(--footer-fg);
+  font-size: 15px;
+  line-height: 24.5px;
 }
 
+footer .footer-contact strong {
+  font-weight: 700;
+}
+
+/* social */
+footer .footer-social {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+
+  /* source: the divider above the legal row is the social row's bottom border */
+  padding: 30px 50px 30px 0;
+  border-bottom: 1px solid rgb(250 250 250);
+  list-style: none;
+}
+
+footer .footer-social li {
+  padding: 3px 0;
+  line-height: 37.5px;
+}
+
+footer .footer-social a {
+  display: inline-block;
+}
+
+footer .footer-social img {
+  display: block;
+  width: auto;
+  height: 25px;
+}
+
+/* link columns: accordion on small screens */
+footer .footer-column-title {
+  display: none;
+}
+
+footer .footer-column-heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+footer .footer-column-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 16px 30px 16px 1px;
+  border: 0;
+  border-bottom: 2px solid var(--footer-fg);
+  border-radius: 0;
+  background: transparent;
+  color: var(--footer-fg);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19.2px;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+
+footer .footer-column-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  border-top: 10px solid var(--footer-fg);
+  border-right: 6px solid transparent;
+  border-left: 6px solid transparent;
+  transform: translateY(-50%);
+  transition: transform 0.2s ease-in-out;
+}
+
+footer .footer-column.is-open .footer-column-toggle::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+footer .footer-links {
+  display: none;
+  margin: 0;
+  padding: 0 0 16px;
+  list-style: none;
+}
+
+footer .footer-column.is-open .footer-links {
+  display: block;
+}
+
+footer .footer-links li {
+  padding: 7px 0;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+footer .footer a:any-link {
+  color: var(--footer-fg);
+  text-decoration: none;
+}
+
+footer .footer a:hover,
+footer .footer a:focus-visible {
+  text-decoration: underline;
+}
+
+footer .footer-social a:hover,
+footer .footer-social a:focus-visible {
+  text-decoration: none;
+}
+
+footer .footer a:focus-visible,
+footer .footer button:focus-visible {
+  outline: 2px solid var(--footer-fg);
+  outline-offset: 2px;
+}
+
+/* legal row */
+footer .footer-legal {
+  order: 4;
+  margin: 23px 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+footer .footer-legal li {
+  display: inline-block;
+  padding: 3px 0;
+}
+
+footer .footer-legal .footer-copyright {
+  padding-right: 10px;
+}
+
+footer .footer-legal-item + .footer-legal-item::before {
+  content: '|';
+  padding: 0 3px;
+}
+
+footer .footer-legal a:any-link {
+  padding: 0 3px;
+}
+
+footer .footer-consent-settings {
+  margin: 0;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--footer-fg);
+  font-family: var(--body-font-family);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14.4px;
+  white-space: normal;
+  cursor: pointer;
+}
+
+/* desktop: contact + social on the left, link columns + legal row on the right */
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer-main {
+    display: grid;
+
+    /* source: 3/12 + 9/12 of the content row, which stops 24px short of the edge */
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    padding: 60px 24px 60px 0;
+  }
+
+  footer .footer-aside,
+  footer .footer-primary {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 50px;
+  }
+
+  footer .footer-aside {
+    border-right: 1px solid var(--footer-fg);
+  }
+
+  footer .footer-contact {
+    margin-bottom: 60px;
+  }
+
+  /* source: no divider on desktop; the 44px icon row hangs 13px below the content box */
+  footer .footer-social {
+    margin-bottom: -13px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  footer .footer-columns {
+    display: flex;
+    margin: 0 12px 59px -12px;
+  }
+
+  footer .footer-columns-desktop {
+    display: flex;
+  }
+
+  footer .footer-columns-mobile {
+    display: none;
+  }
+
+  footer .footer-column {
+    flex: 1 1 0;
+    box-sizing: border-box;
+    min-width: 0;
+    margin-bottom: 16px;
+    padding: 0 12px;
+  }
+
+  footer .footer-column-title {
+    display: block;
+  }
+
+  footer .footer-column-heading {
+    display: none;
+  }
+
+  footer .footer-links,
+  footer .footer-column.is-open .footer-links {
+    display: block;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+
+  /* source: the legal list is as wide as its content, and may run up to 74px past its column
+     (the column's 50px padding plus the 24px row inset) before wrapping */
+  footer .footer-legal {
+    align-self: flex-start;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100% + 74px);
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 20px 0 0;
+  }
+
+  /* source: 44px icon row (37.5px line + 3px padding) that hangs 13px below the content box */
+
+
+  footer .footer-social a,
+  footer .footer-social img {
+    vertical-align: middle;
   }
 }

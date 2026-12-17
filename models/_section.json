@@ -33,6 +33,38 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Cream background",
+              "value": "cream"
+            },
+            {
+              "name": "Course finder",
+              "value": "course-finder"
+            },
+            {
+              "name": "Campaign tiles",
+              "value": "campaign"
+            },
+            {
+              "name": "Stats",
+              "value": "stats"
+            },
+            {
+              "name": "Research",
+              "value": "research"
+            },
+            {
+              "name": "News",
+              "value": "news"
+            },
+            {
+              "name": "Events",
+              "value": "events"
+            },
+            {
+              "name": "Logos",
+              "value": "logos"
             }
           ]
         }

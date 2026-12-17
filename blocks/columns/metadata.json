@@ -1,0 +1,16 @@
+{
+  "variantName": "columns",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": [
+    "Cream (#faf6ef) band. H2 'Research'; then a 50/50 feature: dark navy text panel (serif H3, text, white pill CTA) beside microscope photo (image stacks above text on mobile via flex-wrap-reverse); then 3 image tiles each with a white pill CTA overlaid at bottom-left."
+  ],
+  "contentPattern": [
+    "Image CTA: H3 'From dedication to discovery, to changing lives together.', text, 'Explore Nottingham research' CTA beside microscope image"
+  ],
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Columns block (core/franklin columns resource, default 2 columns x 1 row). Model fields: columns (number), rows (number). Each column accepts text, image, button and title components. decorate() adds columns-<n>-cols and marks image-only columns with columns-img-col.",
+  "reuseGuidance": "Reuse as-is for image + text feature layouts (e.g. research feature). No options; styling via section styles (\"cream, research\").",
+  "sourceUrl": "https://www.nottingham.ac.uk/"
+}

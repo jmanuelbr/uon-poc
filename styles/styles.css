@@ -10,67 +10,30 @@
  * governing permissions and limitations under the License.
  */
 
-:root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-  --overlay-background-color:lightgrey;
-
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
-
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
-
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
-
-  /* nav heights */
-  --nav-height: 64px;
-  --breadcrumbs-height: 34px;
-  --header-height: var(--nav-height);
-}
+@import url('brand.css');
 
 /* fallback fonts */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
+  font-family: circular-fallback;
+  size-adjust: 96%;
   src: local('Arial');
+}
+
+/* Lora upright is preloaded (head.html) and declared here, ahead of the deferred fonts.css,
+   so the hero and section headings render in it without a later layout shift */
+@font-face {
+  font-family: lora;
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/lora-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
-@media (width >= 900px) {
-  :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-  }
+  font-family: lora-fallback;
+  size-adjust: 104%;
+  src: local('Georgia');
 }
 
 body {
@@ -80,7 +43,7 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: var(--body-line-height);
 }
 
 body.appear {
@@ -113,11 +76,12 @@ h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 15px;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-color);
   scroll-margin: 40px;
 }
 
@@ -134,8 +98,8 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 16px;
 }
 
 code,
@@ -152,7 +116,7 @@ pre {
 }
 
 main > div {
-  margin: 40px 16px;
+  margin: var(--section-spacing) var(--content-gutter);
 }
 
 input,
@@ -165,24 +129,41 @@ button {
 /* links */
 a:any-link {
   color: var(--link-color);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
   overflow-wrap: break-word;
 }
 
 a:hover {
   color: var(--link-hover-color);
-  text-decoration: underline;
+  text-decoration: none;
 }
 
-/* buttons */
-a.button:any-link,
+/* buttons: EDS button reset — lone links render as text links unless a block or section styles them */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  white-space: normal;
+}
+
 button {
   box-sizing: border-box;
   display: inline-block;
   max-width: 100%;
   margin: 12px 0;
   border: 2px solid transparent;
-  border-radius: 2.4em;
+  border-radius: var(--cta-radius);
   padding: 0.5em 1.2em;
   font-family: var(--body-font-family);
   font-style: normal;
@@ -190,19 +171,8 @@ button {
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
-  background-color: var(--link-color);
-  color: var(--background-color);
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-a.button:hover,
-a.button:focus,
-button:hover,
-button:focus {
-  background-color: var(--link-hover-color);
+  background-color: var(--uon-navy);
+  color: var(--uon-white);
   cursor: pointer;
 }
 
@@ -212,11 +182,12 @@ button:disabled:hover {
   cursor: unset;
 }
 
-a.button.secondary,
-button.secondary {
-  background-color: unset;
-  border: 2px solid currentcolor;
-  color: var(--text-color);
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+button:not(:disabled):focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
 }
 
 main img {
@@ -238,13 +209,14 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: var(--section-spacing) 0;
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: var(--content-max-width);
   margin: auto;
-  padding: 0 24px;
+  padding: 0 var(--content-gutter);
+  box-sizing: border-box;
 }
 
 main > .section:first-of-type {
@@ -253,14 +225,105 @@ main > .section:first-of-type {
 
 @media (width >= 900px) {
   main > .section > div {
-    padding: 0 32px;
+    padding: 0 var(--content-gutter);
   }
+}
+
+/* default-content links shown as bold text links (e.g. "See all news") */
+main > .section .default-content-wrapper a:any-link {
+  font-weight: 700;
 }
 
 /* section metadata */
 main .section.light,
-main .section.highlight {
+main .section.highlight,
+main .section.cream {
   background-color: var(--light-color);
+  padding: var(--section-padding) 0;
+}
+
+/* section headings above blocks (source: .homepage-bg-container h2, .news-events row.mb-5) */
+main .section.research > .default-content-wrapper {
+  margin-bottom: 45px;
+}
+
+main .section.research .columns-wrapper + .cards-wrapper {
+  margin-top: 60px;
+}
+
+main .section.news,
+main .section.events {
+  --see-all-gap: 48px;
+}
+
+main .section.news {
+  margin-bottom: 90px;
+}
+
+main .section.news > .default-content-wrapper,
+main .section.events > .default-content-wrapper {
+  margin-bottom: var(--see-all-gap);
+}
+
+main .section.news > .default-content-wrapper h2,
+main .section.events > .default-content-wrapper h2 {
+  margin-bottom: 8px;
+}
+
+main .section.news > .default-content-wrapper p,
+main .section.events > .default-content-wrapper p {
   margin: 0;
-  padding: 40px 0;
+}
+
+@media (width >= 768px) {
+  main .section.news > .default-content-wrapper,
+  main .section.events > .default-content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 24px;
+  }
+}
+
+/* pill call-to-action with chevron (source: .stripe-white-cta / course finder button).
+   Blocks reuse these values through the --cta-* tokens in brand.css. */
+main .uon-cta {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 0;
+  border: var(--cta-border-width) solid var(--uon-navy);
+  border-radius: var(--cta-radius);
+  padding: var(--cta-padding);
+  background-color: var(--uon-navy);
+  color: var(--uon-white);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  transition: var(--cta-transition);
+}
+
+main .uon-cta::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  right: 15px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+main .uon-cta:hover,
+main .uon-cta:focus-visible {
+  background-color: var(--uon-white);
+  color: var(--uon-navy);
+  text-decoration: none;
 }

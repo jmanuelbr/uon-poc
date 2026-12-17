@@ -135,3 +135,178 @@
   width: 24px;
   border-radius: 50%;
 }
+
+/* course finder: section style "course-finder" (white floating card overlapping the hero).
+   Values from the source .search-section .search-content. */
+main > .section.course-finder {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--content-gutter));
+  max-width: calc(var(--content-max-width) - 2 * var(--content-gutter));
+  margin-top: calc(-60px - var(--section-spacing));
+  margin-left: auto;
+  margin-right: auto;
+  padding: 30px;
+  background-color: var(--uon-white);
+  box-shadow: 4px 6px 8px -4px rgb(0 0 0 / 55%);
+}
+
+main > .section.course-finder > div {
+  max-width: none;
+  padding: 0;
+}
+
+main .section.course-finder h2 {
+  margin: 0 0 8px;
+  font-family: var(--heading-font-family);
+  font-size: 26.5px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--uon-navy);
+}
+
+.section.course-finder .search .course-finder-form {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -12px;
+}
+
+.section.course-finder .search .course-finder-form > div {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 0 12px;
+}
+
+.section.course-finder .search .course-finder-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section.course-finder .search .course-finder-input,
+.section.course-finder .search .course-finder-select {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  border: 2px solid var(--uon-white);
+  border-bottom: 1px solid rgb(140 136 135);
+  border-radius: 0;
+  padding: 10px 5px;
+  background-color: var(--uon-white);
+  color: rgb(0 0 0);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  appearance: none;
+}
+
+.section.course-finder .search .course-finder-input::placeholder {
+  color: rgb(64 81 98);
+  opacity: 1;
+}
+
+.section.course-finder .search .course-finder-input:focus::placeholder {
+  color: transparent;
+}
+
+.section.course-finder .search .course-finder-input::-webkit-search-decoration,
+.section.course-finder .search .course-finder-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.section.course-finder .search .course-finder-select {
+  padding: 10px 0;
+  color: rgb(64 81 98);
+  cursor: pointer;
+}
+
+.section.course-finder .search .course-finder-input:hover,
+.section.course-finder .search .course-finder-input:focus-visible,
+.section.course-finder .search .course-finder-select:hover,
+.section.course-finder .search .course-finder-select:focus-visible {
+  outline: 2px solid var(--uon-navy);
+  outline-offset: 0;
+}
+
+.section.course-finder .search .course-finder-select:hover,
+.section.course-finder .search .course-finder-select:focus-visible {
+  border-bottom-color: rgb(64 81 98);
+}
+
+/* dropdown triangle (source .custom-dropdown) */
+.section.course-finder .search .course-finder-level::after {
+  content: '';
+  position: absolute;
+  top: 25px;
+  right: 22px;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border-top: 12px solid var(--uon-navy);
+  border-right: 6px solid transparent;
+  border-left: 6px solid transparent;
+  pointer-events: none;
+}
+
+.section.course-finder .search .course-finder-submit .uon-cta {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+/* source button chevron: right + bottom borders rotated -45deg, lower arm greys on hover */
+.section.course-finder .search .course-finder-submit .uon-cta::after {
+  border-width: 0 2px 2px 0;
+  border-style: solid;
+  border-color: currentcolor;
+  padding: 4px;
+  transform: rotate(-45deg);
+}
+
+.section.course-finder .search .course-finder-submit .uon-cta:hover::after,
+.section.course-finder .search .course-finder-submit .uon-cta:focus-visible::after {
+  border-top-color: rgb(112 125 137);
+  border-bottom-color: rgb(112 125 137);
+}
+
+.section.course-finder .search .course-finder-message {
+  margin: 0 0 16px;
+  color: rgb(255 0 0);
+  font-weight: 700;
+}
+
+.section.course-finder .search .course-finder-message:empty {
+  margin: 0;
+}
+
+@media (width >= 768px) {
+  main > .section.course-finder {
+    padding: 40px;
+  }
+
+  main .section.course-finder h2 {
+    font-size: 28px;
+  }
+
+  .section.course-finder .search .course-finder-form > .course-finder-keyword {
+    width: 41.6667%;
+  }
+
+  .section.course-finder .search .course-finder-form > .course-finder-level {
+    width: 33.3333%;
+  }
+
+  .section.course-finder .search .course-finder-form > .course-finder-submit {
+    width: 25%;
+  }
+}

@@ -1,37 +1,178 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
+/*
+ * Hero (source: .homepage-hero-banner .banner-background on https://www.nottingham.ac.uk/).
+ * Mobile: text on navy, photo stacked below at 300px. Desktop: photo fills the banner
+ * (min-height 500px) behind a left-to-right black gradient, text in the 1320px container.
+ * The course-finder card (search block, next section) overlaps the bottom of the banner;
+ * the banner's 90px bottom padding (desktop) leaves room for that overlap.
+ */
+
+/* full-bleed: the banner spans the viewport, its text row keeps the content container */
+main > .section > .hero-wrapper {
+  max-width: 100%;
   padding: 0;
 }
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--uon-navy);
+  color: var(--uon-white);
+}
+
+/* text row */
+.hero > div:not(:has(picture)) {
+  order: 1;
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 40px 12px;
 }
 
 .hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+  /* the source sets the title as one span per line; the width keeps the same line count */
+  max-width: 7.25em;
+  margin: 0 0 8px;
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 43px;
+  color: var(--uon-white);
 }
 
+.hero p {
+  margin: 20px 0 0;
+  color: var(--uon-white);
+}
+
+.hero p.button-container {
+  display: block;
+  margin: 0;
+}
+
+/* image row (always the row holding the picture) */
+.hero > div:has(picture) {
+  order: 2;
+  width: 100%;
+}
+
+.hero > div:has(picture) > div,
 .hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  display: block;
+  height: 100%;
+}
+
+.hero > div:has(picture) p {
+  max-width: none;
+  height: 100%;
+  margin: 0;
 }
 
 .hero img {
-  object-fit: cover;
+  display: block;
   width: 100%;
-  height: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* white pill CTA with chevron (source: a.stripe-white-cta) */
+main .hero a.button:any-link {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: fit-content;
+  margin: 25px 0 0;
+  border: var(--cta-border-width) solid var(--uon-white);
+  border-radius: var(--cta-radius);
+  padding: var(--cta-padding);
+  background-color: var(--uon-white);
+  color: var(--uon-navy);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+  transition: var(--cta-transition);
+}
+
+main .hero a.button:any-link::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  right: 15px;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border-style: solid;
+  border-color: rgb(112 125 137);
+  border-width: 0 2px 2px 0;
+  padding: 4px;
+  transform: rotate(-45deg);
+}
+
+main .hero a.button:any-link:hover,
+main .hero a.button:any-link:focus-visible {
+  border-color: var(--uon-white);
+  background-color: transparent;
+  color: var(--uon-white);
+  text-decoration: none;
+}
+
+main .hero a.button:any-link:hover::after,
+main .hero a.button:any-link:focus-visible::after {
+  border-color: var(--uon-white);
 }
 
 @media (width >= 900px) {
   .hero {
-    padding: 40px 32px;
+    flex-direction: row;
+    min-height: 500px;
+  }
+
+  /* gradient overlay (source: .gradient-overlay, d-md-block) */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-image: linear-gradient(to left, rgb(0 0 0 / 0%) 40%, rgb(0 0 0) 95%);
+    pointer-events: none;
+  }
+
+  .hero > div:has(picture) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero img {
+    height: 100%;
+  }
+
+  .hero > div:not(:has(picture)) {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 60px 12px 90px;
+  }
+
+  .hero h1 {
+    max-width: 10em;
+    font-size: 50px;
+    line-height: 53px;
+  }
+
+  .hero p {
+    max-width: 60%;
+  }
+}
+
+@media (width >= 992px) {
+  .hero p {
+    max-width: 40%;
   }
 }

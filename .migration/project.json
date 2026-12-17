@@ -1,0 +1,15 @@
+{
+  "type": "xwalk",
+  "sites": {
+    "uon-poc": {
+      "previewOrg": "jmanuelbr",
+      "previewSite": "uon-poc",
+      "contentHostUrl": "author-p113202-e2265527.adobeaemcloud.com",
+      "aemSitePath": "/content/uon-poc",
+      "aemAssetsFolderPath": "/content/dam/uon-poc",
+      "aemSiteName": "uon-poc",
+      "aemSiteTitle": "University of Nottingham PoC",
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

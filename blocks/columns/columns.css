@@ -31,3 +31,113 @@
     order: unset;
   }
 }
+
+/* Research image CTA (section style "research"): navy text panel beside a photo.
+   Source: .homepage-image-cta-block .row on https://www.nottingham.ac.uk/ */
+main .section.research .columns > div {
+  gap: 0;
+  align-items: stretch;
+}
+
+main .section.research .columns > div > div {
+  box-sizing: border-box;
+}
+
+main .section.research .columns > div > div:not(.columns-img-col) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 15px;
+  background-color: var(--uon-navy);
+  color: var(--uon-white);
+}
+
+main .section.research .columns h3 {
+  margin: 0 0 15px;
+  color: var(--uon-white);
+  font-size: 28px;
+  line-height: 33.6px;
+}
+
+main .section.research .columns p {
+  margin: 0 0 16px;
+  color: var(--uon-white);
+}
+
+main .section.research .columns p.button-container {
+  display: block;
+  margin: 0;
+}
+
+main .section.research .columns .columns-img-col picture {
+  display: block;
+  height: 100%;
+}
+
+main .section.research .columns .columns-img-col img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* white pill CTA with chevron (source: .stripe-white-cta) */
+main .section.research .columns a.button:any-link {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 10px 0 0;
+  border: var(--cta-border-width) solid var(--uon-white);
+  border-radius: var(--cta-radius);
+  padding: var(--cta-padding);
+  background-color: var(--uon-white);
+  color: var(--uon-navy);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  transition: var(--cta-transition) ease;
+}
+
+main .section.research .columns a.button:any-link::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  right: 15px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 0 solid #707d89;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  transform: rotate(-45deg);
+}
+
+main .section.research .columns a.button:any-link:hover,
+main .section.research .columns a.button:any-link:focus-visible {
+  background-color: transparent;
+  color: var(--uon-white);
+  text-decoration: none;
+}
+
+main .section.research .columns a.button:any-link:hover::after,
+main .section.research .columns a.button:any-link:focus-visible::after {
+  border-color: var(--uon-white);
+}
+
+@media (width >= 900px) {
+  main .section.research .columns > div > div {
+    flex: 0 0 50%;
+  }
+
+  main .section.research .columns > div > div:not(.columns-img-col) {
+    padding: 40px;
+  }
+
+  main .section.research .columns .columns-img-col img {
+    height: 100%;
+  }
+}

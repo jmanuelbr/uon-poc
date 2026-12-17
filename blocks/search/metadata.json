@@ -1,0 +1,21 @@
+{
+  "variantName": "search",
+  "baseBlock": "search",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": [
+    "White floating card with drop shadow overlapping the bottom of the hero; serif H2, keyword input, study-level select and dark navy 'Let's go' pill button in one row."
+  ],
+  "contentPattern": [
+    "'Find your dream course' heading + keyword input + study level select (Undergraduate, Postgraduate taught, Research opportunities, Apprenticeships, Online, Preparatory English) + 'Let's go' button"
+  ],
+  "options": [
+    {
+      "class": "minimal",
+      "label": "Minimal"
+    }
+  ],
+  "memberVariantIds": [],
+  "usage": "Search block (boilerplate). Existing model fields: index (text, URL of the query index JSON) and classes (multiselect with option \"minimal\"). decorate() renders a search box and results list populated from the index; placeholder text comes from placeholders. The course-finder heading, level select and button on the source are styled/handled via the \"course-finder\" section style, not new block fields.",
+  "reuseGuidance": "Reuse as-is. Do not add fields, variants or classes; instance styling via section style \"course-finder\".",
+  "sourceUrl": "https://www.nottingham.ac.uk/"
+}

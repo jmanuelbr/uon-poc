@@ -1,0 +1,16 @@
+{
+  "variantName": "hero",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": [
+    "Full-width photo with dark-left gradient overlay; serif H1 over 3 lines in white, small white text, white pill CTA with chevron. Photo background belongs to the hero block, so the section is not styled."
+  ],
+  "contentPattern": [
+    "H1 '1st in the Russell Group for work experience', subtext, 'Apply now' CTA over background photo (desktop/mobile alternative images)"
+  ],
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Full-width hero: background image (desktop/mobile alternatives) with a rich-text area holding the H1, supporting text and a CTA link. Existing model fields: image (reference), imageAlt (text), text (richtext). No JS decoration (hero.js is empty); layout comes from hero.css.",
+  "reuseGuidance": "Reuse as-is for page-top heroes. Do not add fields or classes; per-instance styling is applied through section styles.",
+  "sourceUrl": "https://www.nottingham.ac.uk/"
+}

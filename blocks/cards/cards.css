@@ -1,4 +1,16 @@
-.cards > ul {
+/*
+ * Cards — one block, six looks on the homepage. Each look is chosen by its section style
+ * (section metadata): campaign, stats, research, news, events, logos.
+ * Values are measured from https://www.nottingham.ac.uk/ (desktop 1440, tablet 800/1000, mobile 390).
+ * Source breakpoints: 768px (tablet) and 992px (desktop).
+ * Selectors stay descendant-based so they also match inside the DA quick-edit canvas.
+ */
+
+/* each look is scoped to its own section style, so cross-section specificity order is irrelevant */
+/* stylelint-disable no-descending-specificity */
+
+/* ---------- base ---------- */
+.cards ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -7,7 +19,7 @@
   gap: 24px;
 }
 
-.cards > ul > li {
+.cards li {
   border: 1px solid #dadada;
   background-color: var(--background-color);
 }
@@ -16,12 +28,458 @@
   margin: 16px;
 }
 
+.cards .cards-card-body:empty {
+  display: none;
+}
+
+.cards .cards-card-body .button-container {
+  display: block;
+}
+
 .cards .cards-card-image {
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards .cards-card-image p {
+  margin: 0;
+}
+
+.cards li img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cards .cards-card-body a:any-link {
+  text-underline-offset: auto;
+}
+
+/* ---------- 1. campaign: dark navy tiles ---------- */
+main .section.campaign .cards ul {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+main .section.campaign .cards li {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 0;
+  padding: 30px;
+  background-color: var(--uon-navy);
+  color: var(--uon-white);
+  box-shadow: 4px 6px 8px -4px rgb(0 0 0 / 55%);
+}
+
+main .section.campaign .cards .cards-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin: 0;
+}
+
+main .section.campaign .cards h2 {
+  margin: 0 0 15px;
+  color: var(--uon-white);
+  font-size: 28px;
+  line-height: 31px;
+}
+
+main .section.campaign .cards p {
+  margin: 0 0 16px;
+  color: var(--uon-white);
+}
+
+main .section.campaign .cards p.button-container,
+main .section.campaign .cards .cards-card-body .prosemirror-editor:has(.button-container) {
+  margin: auto 0 0;
+}
+
+main .section.campaign .cards a:any-link {
+  display: block;
+  padding: 5px 0 0;
+  color: var(--uon-white);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+main .section.campaign .cards a:hover,
+main .section.campaign .cards a:focus-visible {
+  color: var(--uon-white);
+  text-decoration: none;
+}
+
+/* ---------- 2. stats: gold ranking tiles ---------- */
+main .section.stats .cards ul {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+main .section.stats .cards li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  border: 0;
+  padding: 32px;
+  background-color: #deb406;
+  color: var(--uon-navy);
+  text-align: center;
+}
+
+main .section.stats .cards .cards-card-body {
+  margin: 0;
+}
+
+main .section.stats .cards p {
+  margin: 0 0 16px;
+}
+
+/* the big figure ('1st', 'Top 20') is the paragraph with no bold text and no link */
+main .section.stats .cards p:not(:has(strong, a)) {
+  margin: 0 0 10px;
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 60px;
+}
+
+main .section.stats .cards a:any-link {
+  color: var(--uon-navy);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+main .section.stats .cards a:hover {
+  text-decoration: none;
+}
+
+/* ---------- 3. research: image tiles with a white pill button ---------- */
+main .section.research .cards ul {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+main .section.research .cards li {
+  position: relative;
+  border: 0;
+  background: none;
+}
+
+main .section.research .cards li img {
+  height: 250px;
+  aspect-ratio: auto;
+}
+
+main .section.research .cards .cards-card-body {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  margin: 0;
+}
+
+main .section.research .cards .cards-card-body p {
+  display: flex;
+  margin: 0;
+}
+
+main .section.research .cards a.button:any-link {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  border: var(--cta-border-width) solid var(--uon-white);
+  border-radius: var(--cta-radius);
+  padding: var(--cta-padding);
+  background-color: var(--uon-white);
+  color: var(--uon-navy);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
+  transition: var(--cta-transition) ease;
+}
+
+main .section.research .cards a.button::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  right: 15px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 0 solid rgb(112 125 137);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+main .section.research .cards a.button:hover,
+main .section.research .cards a.button:focus-visible {
+  border-color: var(--uon-navy);
+  background-color: var(--uon-navy);
+  color: var(--uon-white);
+  text-decoration: none;
+}
+
+main .section.research .cards a.button:hover::after,
+main .section.research .cards a.button:focus-visible::after {
+  border-color: var(--uon-white);
+}
+
+/* ---------- 4. news: horizontal scroll-snap row of news cards ---------- */
+main .section.news .cards ul {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 22px;
+  padding-bottom: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--uon-navy) transparent;
+  scrollbar-width: thin;
+}
+
+main .section.news .cards li {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid #eaeaea;
+  background-color: var(--uon-white);
+  scroll-snap-align: start;
+}
+
+/* ---------- 5. events: event cards ---------- */
+main .section.events .cards ul {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+main .section.events .cards li {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 1px solid #eaeaea;
+  background-color: var(--uon-white);
+}
+
+/* news + events share the source "vertical-card" layout */
+main .section.news .cards li img,
+main .section.events .cards li img {
+  height: 180px;
+  aspect-ratio: auto;
+}
+
+main .section.news .cards .cards-card-body,
+main .section.events .cards .cards-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin: 0;
+  padding: 24px 12px;
+}
+
+main .section.news .cards h3,
+main .section.events .cards h3 {
+  margin: 0 0 16px;
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 25.2px;
+}
+
+main .section.news .cards .cards-card-body p,
+main .section.events .cards .cards-card-body p {
+  margin: 0 0 16px;
+}
+
+main .section.news .cards .cards-card-body p:not(.button-container) {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 22.5px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+/* event date ('23 November'): one word per line, day bold and larger */
+main .section.events .cards .cards-card-body p:not(:has(a)) {
+  width: min-content;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+main .section.events .cards .cards-card-body p:not(:has(a))::first-line {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+main .section.news .cards .cards-card-body p.button-container,
+main .section.events .cards .cards-card-body p.button-container,
+main .section.news .cards .cards-card-body .prosemirror-editor:has(.button-container),
+main .section.events .cards .cards-card-body .prosemirror-editor:has(.button-container) {
+  margin: auto 0 0;
+}
+
+main .section.news .cards a:any-link,
+main .section.events .cards a:any-link {
+  display: block;
+  color: var(--uon-navy);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+main .section.news .cards a:hover,
+main .section.events .cards a:hover,
+main .section.news .cards a:focus-visible,
+main .section.events .cards a:focus-visible {
+  color: rgb(0 155 193);
+  text-decoration: none;
+}
+
+/* ---------- 6. logos: partner logos ---------- */
+main .section.logos .cards ul {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 0;
+  margin: 0 -12px;
+}
+
+main .section.logos .cards li {
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 0 12px;
+  background: none;
+}
+
+main .section.logos .cards .cards-card-image {
+  flex: 1 1 auto;
+}
+
+main .section.logos .cards li img {
+  width: 90%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: fill;
+  filter: grayscale(1);
+}
+
+/* ---------- tablet ---------- */
+@media (width >= 768px) {
+  main .section.stats .cards ul,
+  main .section.research .cards ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  main .section.stats .cards p:not(:has(strong, a)) {
+    font-size: 50px;
+    line-height: 75px;
+  }
+
+  main .section.news .cards li,
+  main .section.events .cards li {
+    flex-direction: row;
+    min-height: 240px;
+  }
+
+  /* the image fills the card height; the text decides how tall the card is */
+  main .section.news .cards .cards-card-image,
+  main .section.events .cards .cards-card-image {
+    position: relative;
+    flex: 0 0 calc((100% + 24px) / 3 - 24px);
+  }
+
+  main .section.news .cards li img,
+  main .section.events .cards li img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  main .section.news .cards .cards-card-body,
+  main .section.events .cards .cards-card-body {
+    padding: 24px 12px 24px 36px;
+  }
+
+  main .section.news .cards h3,
+  main .section.events .cards h3 {
+    font-size: 19px;
+    line-height: 26.6px;
+  }
+
+  main .section.events .cards .cards-card-body p:not(:has(a)) {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  main .section.events .cards .cards-card-body p:not(:has(a))::first-line {
+    font-size: 24px;
+    line-height: 31px;
+  }
+
+  main .section.logos .cards ul {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  main .section.logos .cards li {
+    padding: 0 25px;
+  }
+
+  main .section.logos .cards li:first-child {
+    padding-left: 0;
+  }
+
+  main .section.logos .cards li:last-child {
+    padding-right: 0;
+  }
+
+  main .section.logos .cards li img {
+    width: 80%;
+  }
+}
+
+/* ---------- desktop ---------- */
+@media (width >= 992px) {
+  main .section.campaign .cards ul,
+  main .section.stats .cards ul,
+  main .section.research .cards ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  main .section.campaign .cards li {
+    padding: 40px 50px;
+  }
+
+  main .section.campaign .cards a:any-link {
+    display: inline-block;
+    padding: 5px 5px 0 0;
+  }
+
+  main .section.news .cards ul {
+    grid-auto-columns: calc((100% - 22px) / 2);
+  }
+
+  main .section.events .cards ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* hidden context appended to generic link text ("Read more") for screen readers; the link is
+   its containing block so the absolutely positioned span never widens the page */
+.cards .cards-link-with-context {
+  position: relative;
+}
+
+.cards .cards-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

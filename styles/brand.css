@@ -1,0 +1,68 @@
+/*
+ * Brand tokens for the University of Nottingham (source: https://www.nottingham.ac.uk/).
+ * Values are taken from computed styles on the source homepage (migration-work/brand.json,
+ * migration-work/source-globals.json).
+ */
+
+:root {
+  /* brand colours */
+  --uon-navy: #10263b;
+  --uon-cream: #faf6ef;
+  --uon-white: #fff;
+
+  /* colours */
+  --background-color: var(--uon-white);
+  --light-color: var(--uon-cream);
+  --dark-color: var(--uon-navy);
+  --text-color: var(--uon-navy);
+  --link-color: var(--uon-navy);
+  --link-hover-color: var(--uon-navy);
+  --overlay-background-color: rgb(16 38 59 / 60%);
+
+  /* fonts */
+  --body-font-family: circular, circular-fallback, arial, sans-serif;
+  --heading-font-family: lora, lora-fallback, georgia, serif;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
+  --body-line-height: 24px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 34px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+
+  /* layout */
+  --content-max-width: 1320px;
+  --content-gutter: 12px;
+  --section-spacing: 60px;
+  --section-padding: 60px;
+
+  /* pill call-to-action */
+  --cta-radius: 68px;
+  --cta-padding: 10px 60px 10px 14px;
+  --cta-border-width: 2px;
+  --cta-transition: 0.3s;
+
+  /* nav heights */
+  --nav-height: 86px;
+  --breadcrumbs-height: 34px;
+  --header-height: var(--nav-height);
+}
+
+@media (width >= 900px) {
+  :root {
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 40px;
+    --heading-font-size-xl: 36px;
+    --heading-font-size-l: 28px;
+    --heading-font-size-m: 22px;
+    --heading-font-size-s: 18px;
+    --heading-font-size-xs: 16px;
+  }
+}

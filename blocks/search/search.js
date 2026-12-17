@@ -250,7 +250,124 @@ function searchBox(block, config) {
   return box;
 }
 
+/*
+ * Course finder mode: used only when the block sits in a section with style "course-finder".
+ * Levels and destinations come from the source course finder (migration-work/course-finder.json).
+ */
+const COURSE_FINDER = {
+  placeholder: 'Search our courses...',
+  levelPlaceholder: 'Select study level',
+  button: "Let's go",
+  validationMessage: 'Please add a keyword and select a level of study.',
+  levels: [
+    { value: 'undergraduate', label: 'Undergraduate', url: 'https://www.nottingham.ac.uk/study/search-results.html?search={q}&courseType=UG' },
+    { value: 'postgraduate', label: 'Postgraduate taught', url: 'https://www.nottingham.ac.uk/study/search-results.html?search={q}&courseType=PGT' },
+    { value: 'research', label: 'Research opportunities', url: 'https://www.nottingham.ac.uk/pgstudy/postgraduate-research/courses/index.aspx?search_keywords={q}' },
+    { value: 'apprenticeships', label: 'Apprenticeships', url: 'https://www.nottingham.ac.uk/workingwithbusiness/services/degree-apprenticeships.aspx?search_keywords={q}' },
+    { value: 'online', label: 'Online', url: 'https://www.nottingham.ac.uk/studywithus/courses/online-study/online-study.aspx?search_keywords={q}' },
+    { value: 'prep', label: 'Preparatory English', url: 'https://www.nottingham.ac.uk/cele/presessional/which-course/index.aspx?search_keywords={q}' },
+  ],
+};
+
+let courseFinderCount = 0;
+
+function courseFinderField(className, labelText, control) {
+  const field = document.createElement('div');
+  field.className = className;
+  const label = document.createElement('label');
+  label.className = 'course-finder-label';
+  label.htmlFor = control.id;
+  label.textContent = labelText;
+  field.append(label, control);
+  return field;
+}
+
+function decorateCourseFinder(block) {
+  courseFinderCount += 1;
+  const idPrefix = `course-finder-${courseFinderCount}`;
+
+  const form = document.createElement('form');
+  form.className = 'course-finder-form';
+  form.setAttribute('role', 'search');
+  // name the landmark after the section's visible heading ("Find your dream course")
+  const heading = block.closest('.section')?.querySelector('h1, h2, h3');
+  if (heading) {
+    if (!heading.id) heading.id = `${idPrefix}-heading`;
+    form.setAttribute('aria-labelledby', heading.id);
+  }
+  form.noValidate = true;
+
+  const input = document.createElement('input');
+  input.type = 'search';
+  input.id = `${idPrefix}-keyword`;
+  input.name = 'keyword';
+  input.className = 'course-finder-input';
+  input.placeholder = COURSE_FINDER.placeholder;
+  input.autocomplete = 'off';
+
+  const select = document.createElement('select');
+  select.id = `${idPrefix}-level`;
+  select.name = 'level';
+  select.className = 'course-finder-select';
+  const placeholderOption = document.createElement('option');
+  placeholderOption.value = '';
+  placeholderOption.textContent = COURSE_FINDER.levelPlaceholder;
+  placeholderOption.disabled = true;
+  placeholderOption.selected = true;
+  select.append(placeholderOption);
+  COURSE_FINDER.levels.forEach(({ value, label }) => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = label;
+    select.append(option);
+  });
+
+  const submit = document.createElement('div');
+  submit.className = 'course-finder-submit';
+  const button = document.createElement('button');
+  button.type = 'submit';
+  button.className = 'uon-cta';
+  button.textContent = COURSE_FINDER.button;
+  submit.append(button);
+
+  const message = document.createElement('p');
+  message.className = 'course-finder-message';
+  message.id = `${idPrefix}-message`;
+  message.setAttribute('role', 'status');
+  message.setAttribute('aria-live', 'polite');
+
+  form.append(
+    courseFinderField('course-finder-keyword', COURSE_FINDER.placeholder, input),
+    courseFinderField('course-finder-level', COURSE_FINDER.levelPlaceholder, select),
+    submit,
+  );
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const keyword = input.value.trim();
+    const level = COURSE_FINDER.levels.find(({ value }) => value === select.value);
+    if (keyword && level) {
+      message.textContent = '';
+      input.removeAttribute('aria-describedby');
+      select.removeAttribute('aria-describedby');
+      window.location.assign(level.url.replace('{q}', encodeURIComponent(keyword)));
+      return;
+    }
+    message.textContent = COURSE_FINDER.validationMessage;
+    input.setAttribute('aria-describedby', message.id);
+    select.setAttribute('aria-describedby', message.id);
+  });
+
+  block.innerHTML = '';
+  block.append(form, message);
+}
+
 export default async function decorate(block) {
+  if (block.closest('.section.course-finder')) {
+    decorateCourseFinder(block);
+    return;
+  }
+
   const placeholders = await fetchPlaceholders();
   const source = block.querySelector('a[href]')?.href || `${window.hlx.codeBasePath}/query-index.json`;
   block.innerHTML = '';

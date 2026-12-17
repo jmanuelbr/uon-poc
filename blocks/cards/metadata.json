@@ -1,0 +1,26 @@
+{
+  "variantName": "cards",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": [
+    "Three equal dark navy (#10263b) tiles with shadow, white serif H2, white text, underlined white link. Stack on mobile.",
+    "Three gold (#dfb10f-ish) tiles, large serif stat value centered, bold small caption, underlined source link. Stat values are not headings.",
+    "Cream (#faf6ef) band. H2 'Research'; then a 50/50 feature: dark navy text panel (serif H3, text, white pill CTA) beside microscope photo (image stacks above text on mobile via flex-wrap-reverse); then 3 image tiles each with a white pill CTA overlaid at bottom-left.",
+    "White band. Serif H2 left with 'See all news' underlined link right-aligned on the same row (link hidden on mobile in source). Slick slider showing 2 horizontal cards (image left 1/3, text right) with prev/next arrows and dots; 1 card on mobile with image on top.",
+    "Cream (#faf6ef) band. Serif H2 + right-aligned 'See all events' link (a duplicate mobile-only link below the cards). Two horizontal white cards: image left, date (large day, month), H3 title, 'Read more'.",
+    "White band with 4 partner/award logos in a single centered row on desktop, 2x2 grid on mobile. No text."
+  ],
+  "contentPattern": [
+    "3 tiles: University returns to surplus / Scholarships of £3,000 to £5,000 / Postgraduate study, each heading + text + link",
+    "3 ranking stat tiles: 1st / Top 20 / Top 100 with caption and source link",
+    "3 image tiles with overlaid CTA: Sustainable Development Goals / Research impact / Our REF2021 results",
+    "News slider: 4 unique items (slick clones excluded), each image + H3 title + description + 'Read more' link to article",
+    "2 event cards: 23 November Sustainability Strategy – launch event; 10 December Conscious Coupling: Interdisciplinary Science",
+    "4 logos: Russell Group, Universitas 21, Athena Swan gold award, Race Charter bronze award"
+  ],
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Container block of Card items. Each card item model: image (reference), imageAlt (text), text (richtext). decorate() converts rows to ul/li with .cards-card-image and .cards-card-body. Used on the homepage for campaign tiles, ranking stats, research image tiles, news, events and partner logos.",
+  "reuseGuidance": "Reuse as-is for all tile/card groups. Differences between instances (campaign, stats, research, news, events, logos) are carried by section styles, not block options.",
+  "sourceUrl": "https://www.nottingham.ac.uk/"
+}
